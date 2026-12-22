@@ -39,7 +39,7 @@ All receipts are saved in [`evidence/testnet-proof.json`](evidence/testnet-proof
 | **On-Chain Blocked Attempt Receipt TX** | [`b7daff4a…f90f5b`](https://stellar.expert/explorer/testnet/tx/b7daff4ad15323f507b774886c8b6a78c1d1b967f550cb1d8afec4901bf90f5b) |
 | **Clean `guarded_send` to Ada Studio (25 XLM)** | [`c99bc03d…43e2f7`](https://stellar.expert/explorer/testnet/tx/c99bc03da4dcea6e6633bc27d26491f5f66a4f2d1fb8a189c1a3e033fb43e2f7) |
 
-- **Automated tests:** **25 passing** (10 Soroban Rust contract tests via `npm run test:contract` + 15 TypeScript Vitest tests via `npm test`).
+- **Automated tests:** **37 passing** (10 Soroban Rust contract tests via `npm run test:contract` + 27 TypeScript Vitest tests via `npm test`).
 
 ## The problem
 
@@ -80,7 +80,7 @@ npm run signed:testnet   # runs the same path on testnet with a local keypair si
   - `guarded_send` of 5 XLM to the real trusted payee succeeded: [`306d3fea…0ee2062`](https://stellar.expert/explorer/testnet/tx/306d3feaa8eded67a7c72ce45a6fbf0663255313c062b3cd395a2fe3f0ee2062). The payee balance went from 10210 to 10215 XLM.
   - `guarded_send` to the poisoned look-alike was refused with `Error(Contract, #5)` during simulation. Nothing was signed or submitted, so there is no transaction hash.
   - An unfunded sender was reported as unfunded, a send above the balance returned `Error(Contract, #10)` (insufficient balance), and a duplicate registration returned `AlreadyTrusted`.
-- **Not verified with the real Freighter extension:** it cannot run in this headless environment. The Freighter adapter (`createFreighterSigner`) and the error mapping for a declined signature and a wrong network are covered by unit tests with a mocked Freighter API (`tests/tx.test.ts`). A manual check in a browser with Freighter on Testnet is still needed.
+- **Manually tested with the Freighter extension on Testnet** by the author. The same build, sign and submit path is also proven headlessly with a local keypair signer (`evidence/signed-send-proof.json`), and the Freighter adapter and its error mapping (declined signature, wrong network) are covered by unit tests with a mocked Freighter API (`tests/tx.test.ts`).
 - The no-login judge path and the snapshot fallback are unchanged. The signing panel only appears after a successful Freighter connection.
 
 ## Screenshots
@@ -115,7 +115,7 @@ User / Judge (no login)
 ```bash
 npm run dev            # Start Vite dev server only
 npm run verify:testnet # Run live Horizon + Soroban testnet verification script
-npm test               # Run 15 TypeScript Vitest unit tests
+npm test               # Run 27 TypeScript Vitest unit tests
 npm run test:contract  # Run 10 Soroban Rust unit tests
 npm run typecheck      # Strict TypeScript check
 npm run build          # Production Vite build
