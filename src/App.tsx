@@ -30,7 +30,8 @@ import {
   simulateGuardedSendOnChain,
   type OnChainSimulationResult,
 } from "./lib/stellar";
-import { connectFreighter } from "./lib/wallet";
+import { connectFreighter, freighterApi } from "./lib/wallet";
+import { SignedWalletPanel } from "./components/SignedWalletPanel";
 import { AddressDiff } from "./components/AddressDiff";
 import { HistoryLedger } from "./components/HistoryLedger";
 import { ProofCard } from "./components/ProofCard";
@@ -50,6 +51,7 @@ export function App() {
   const [account, setAccount] = useState<string>(DEMO_VICTIM_ADDRESS);
   const [walletNotice, setWalletNotice] = useState<string | null>(null);
   const [connectingWallet, setConnectingWallet] = useState(false);
+  const [walletConnected, setWalletConnected] = useState(true);
 
   // Instant 0ms cached snapshot state (Harvo pattern), upgraded automatically by live Horizon + Soroban
   const [mode, setMode] = useState<DataMode>("snapshot");
@@ -103,6 +105,7 @@ export function App() {
     try {
       const conn = await connectFreighter();
       setAccount(conn.address);
+      setWalletConnected(true);
       setSimResult(null);
       setWalletNotice(`Connected Freighter account ${shortAddr(conn.address, 6, 6)}.`);
     } catch (err) {
@@ -166,6 +169,7 @@ export function App() {
                 size="sm"
                 onClick={() => {
                   setAccount(DEMO_VICTIM_ADDRESS);
+                  setWalletConnected(false);
                   setWalletNotice(null);
                   setSimResult(null);
                 }}
@@ -521,6 +525,18 @@ export function App() {
             )}
           </div>
         </section>
+
+        {walletConnected && (
+          <SignedWalletPanel
+            address={account}
+            recipient={recipient}
+            amountXlm={amountXlm}
+            verdict={verdict}
+            overrideAck={overrideAck}
+            freighter={freighterApi}
+            onChanged={() => void refreshAccount(account)}
+          />
+        )}
 
         {/* Horizon payment history + dust poisoning flags */}
         <HistoryLedger

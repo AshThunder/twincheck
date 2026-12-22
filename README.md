@@ -63,6 +63,26 @@ Address poisoning is a documented real-world threat: USENIX Security 2025 analyz
 | **FeeBumpTransaction (i64 fee)** | `scripts/deploy.ts` | Handles Stellar Testnet dynamic write-fee spikes during WASM deployment |
 | **Freighter Wallet API** | `src/lib/wallet.ts` | Optional real testnet wallet connect alongside zero-login judge mode |
 
+## Freighter signing (added after the first build)
+
+When Freighter is connected, a **Sign with your Freighter wallet** panel appears. It can register a trusted payee on-chain (\`register_trusted\`) and send XLM through \`guarded_send\`, signed in Freighter. The path is: build the transaction, simulate and prepare it through Soroban RPC, sign with \`signTransaction\`, submit, then poll for the result (\`src/lib/tx.ts\`). Simulation runs before the wallet prompt, so a look-alike is refused (Error #5) without asking for a signature. Sending to a look-alike anyway needs the explicit override checkbox in “Need to override?”.
+
+The panel shows these states: look-alike refused, success with a Stellar Expert testnet link, signature declined in Freighter, wallet not on Testnet (asks to switch), account not funded (Friendbot link), not enough XLM, and other contract errors by name.
+
+\`\`\`bash
+npm run signed:testnet   # runs the same path on testnet with a local keypair signer
+\`\`\`
+
+### What was verified, and how
+
+- **Verified on Stellar Testnet with a local keypair signer** (\`scripts/signed-send-testnet.ts\`, same \`invokeSigned\` code the browser uses). Results are in [\`evidence/signed-send-proof.json\`](evidence/signed-send-proof.json):
+  - \`register_trusted\` succeeded: [\`f52473ab…84fe897\`](https://stellar.expert/explorer/testnet/tx/f52473abfbe1a3393443be16cf0c292df48e5411e9182b2569a0c1e6484fe897)
+  - \`guarded_send\` of 5 XLM to the real trusted payee succeeded: [\`306d3fea…0ee2062\`](https://stellar.expert/explorer/testnet/tx/306d3feaa8eded67a7c72ce45a6fbf0663255313c062b3cd395a2fe3f0ee2062). The payee balance went from 10210 to 10215 XLM.
+  - \`guarded_send\` to the poisoned look-alike was refused with \`Error(Contract, #5)\` during simulation. Nothing was signed or submitted, so there is no transaction hash.
+  - An unfunded sender was reported as unfunded, a send above the balance returned \`Error(Contract, #10)\` (insufficient balance), and a duplicate registration returned \`AlreadyTrusted\`.
+- **Not verified with the real Freighter extension:** it cannot run in this headless environment. The Freighter adapter (\`createFreighterSigner\`) and the error mapping for a declined signature and a wrong network are covered by unit tests with a mocked Freighter API (\`tests/tx.test.ts\`). A manual check in a browser with Freighter on Testnet is still needed.
+- The no-login judge path and the snapshot fallback are unchanged. The signing panel only appears after a successful Freighter connection.
+
 ## Screenshots
 
 ![On-chain attack refusal on poisoned look-alike](docs/02-attack-refused-desktop.png)

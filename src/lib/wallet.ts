@@ -1,9 +1,15 @@
-import { isAllowed, requestAccess, getAddress } from "@stellar/freighter-api";
+import { isAllowed, requestAccess, getAddress, getNetwork, signTransaction } from "@stellar/freighter-api";
+import type { FreighterLike } from "./tx";
 
 export interface WalletConnection {
   readonly address: string;
   readonly provider: "freighter";
 }
+
+export const freighterApi: FreighterLike = {
+  getNetwork: () => getNetwork(),
+  signTransaction: (xdr, opts) => signTransaction(xdr, opts),
+};
 
 export async function connectFreighter(): Promise<WalletConnection> {
   const allowed = await isAllowed();

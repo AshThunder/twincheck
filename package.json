@@ -14,7 +14,8 @@
     "deploy:testnet": "tsx scripts/deploy.ts",
     "seed:testnet": "tsx scripts/seed-testnet.ts",
     "verify:testnet": "tsx scripts/verify-testnet.ts",
-    "demo": "tsx scripts/verify-testnet.ts && vite --port 5174"
+    "demo": "tsx scripts/verify-testnet.ts && vite --port 5174",
+    "signed:testnet": "tsx scripts/signed-send-testnet.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.2.5",

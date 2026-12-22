@@ -1,0 +1,46 @@
+{
+  "network": "Stellar Testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "capturedAt": "2026-12-22T17:55:28.914Z",
+  "contractId": "CDIZ4PUKPCV2V2DFRTZYFW66KLA63DEC7FOCNPAHVBCHV3VQSA4Z6PZF",
+  "signerAdapter": "local keypair (scripts/signed-send-testnet.ts) — Freighter extension not available headless",
+  "path": "build -> simulate -> prepare -> sign -> submit -> poll (src/lib/tx.ts invokeSigned)",
+  "sender": "GAJ4J7ZUVQVLJSVMZBDBEEMNWABCTUA6O6WIQA3B7DIK3LTCN4OK5AFB",
+  "trustedPayee": {
+    "label": "Ada Studio",
+    "address": "GBDP6RPH4YF2TVE7SE3IAZGDHAM435J6YOZ2XS4PMTQBT3QWNN4K2WEN",
+    "registerTx": "e0996a2a040f8af43e29c7511ee2cf6f8fff2ba767b167f238ebc5d09e28d236"
+  },
+  "poisonedLookalike": "GBDS2CVJTBFU4VN642ORJSAE6UOSPHHHDAX7LPJHLDRAZIEICYLDYWEN",
+  "results": {
+    "unfundedSender": {
+      "outcome": "unfunded",
+      "address": "GCBAUIJA3B3HW42FLPVF4QDY45WWYN6KEMAKWIKEO4YBJUG7TECJGCO2",
+      "friendbotUrl": "https://friendbot.stellar.org?addr=GCBAUIJA3B3HW42FLPVF4QDY45WWYN6KEMAKWIKEO4YBJUG7TECJGCO2"
+    },
+    "registerTrusted": {
+      "outcome": "success",
+      "txHash": "f52473abfbe1a3393443be16cf0c292df48e5411e9182b2569a0c1e6484fe897"
+    },
+    "guardedSendLookalikeRefused": {
+      "outcome": "lookalike-refused",
+      "detail": "HostError: Error(Contract, #5)",
+      "note": "Refused during simulation, so no transaction was signed or submitted and there is no tx hash."
+    },
+    "guardedSendRealPayee": {
+      "outcome": "success",
+      "txHash": "306d3feaa8eded67a7c72ce45a6fbf0663255313c062b3cd395a2fe3f0ee2062",
+      "amountXlm": "5",
+      "payeeBalanceBeforeXlm": "10210.0000000",
+      "payeeBalanceAfterXlm": "10215.0000000"
+    },
+    "guardedSendOverBalance": {
+      "outcome": "insufficient-balance",
+      "detail": "HostError: Error(Contract, #10)"
+    },
+    "duplicateRegister": {
+      "outcome": "contract-error",
+      "name": "AlreadyTrusted"
+    }
+  }
+}
