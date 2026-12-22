@@ -2,7 +2,7 @@
 
 ![TwinCheck hero and live Stellar Testnet refusal proof](docs/01-hero-desktop.png)
 
-**Built for:** Stellar Hacks: Full Orbit (Default Track) · **Network:** Stellar Testnet · **License:** MIT
+**Live demo:** https://twincheck.vercel.app · **Built for:** Stellar Hacks: Full Orbit (Default Track) · **Network:** Stellar Testnet · **License:** MIT
 
 ## Verify in 2 minutes (for judges — no sign-up, no wallet, no API keys)
 
