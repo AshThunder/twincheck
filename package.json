@@ -1,0 +1,47 @@
+{
+  "name": "twincheck",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --port 5174",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview --port 5174",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:contract": "cd contracts/twincheck-guard && cargo test",
+    "build:contract": "cd contracts/twincheck-guard && STELLAR_CLI_VERSION=30.0.1 cargo build --target wasm32v1-none --release",
+    "deploy:testnet": "tsx scripts/deploy.ts",
+    "seed:testnet": "tsx scripts/seed-testnet.ts",
+    "verify:testnet": "tsx scripts/verify-testnet.ts",
+    "demo": "tsx scripts/verify-testnet.ts && vite --port 5174"
+  },
+  "dependencies": {
+    "@fontsource/ibm-plex-mono": "^5.2.5",
+    "@fontsource/ibm-plex-sans": "^5.2.5",
+    "@fontsource/newsreader": "^5.2.5",
+    "@stellar/freighter-api": "^3.0.0",
+    "@stellar/stellar-sdk": "^17.5.0",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "lucide-react": "^0.511.0",
+    "radix-ui": "^1.9.1",
+    "react": "^19.1.0",
+    "react-dom": "^19.1.0",
+    "tailwind-merge": "^3.3.0",
+    "zod": "^3.25.0"
+  },
+  "devDependencies": {
+    "@tailwindcss/vite": "^4.1.8",
+    "@types/node": "^22.15.0",
+    "@types/react": "^19.1.2",
+    "@types/react-dom": "^19.1.2",
+    "@vitejs/plugin-react": "^4.5.0",
+    "playwright-core": "^1.66.1",
+    "tailwindcss": "^4.1.8",
+    "tsx": "^4.19.4",
+    "typescript": "^5.8.3",
+    "vite": "^6.3.5",
+    "vitest": "^3.1.4"
+  }
+}

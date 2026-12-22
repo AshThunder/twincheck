@@ -1,0 +1,135 @@
+{
+  "network": "Stellar Testnet",
+  "networkPassphrase": "Test SDF Network ; September 2015",
+  "capturedAt": "2026-12-22T17:42:44.563Z",
+  "contractId": "CDIZ4PUKPCV2V2DFRTZYFW66KLA63DEC7FOCNPAHVBCHV3VQSA4Z6PZF",
+  "nativeXlmSac": "CDLZFC3SYJYDZT7K67VZ75HPJVIEUVNIXF47ZG2FB2RMQQVU2HHGCYSC",
+  "wasmUploadTx": "c9b6b320c33e0c4a1b72992560031590e2f96aaed7b1d7cd5ce277c73338c247",
+  "contractDeployTx": "254012a6b8f80aec0a4132af9baa620290020497d16ac31bf7c9c8b4ae231c9e",
+  "accounts": {
+    "victim": "GDY7RYUVLZPXRL5V4U5OHAIBBBHEU7W3LRX2A5VKIYRUVSIHJTSI3Y3X",
+    "trustedPayees": [
+      {
+        "label": "Ada Studio",
+        "address": "GBDP6RPH4YF2TVE7SE3IAZGDHAM435J6YOZ2XS4PMTQBT3QWNN4K2WEN",
+        "registerTx": "e0996a2a040f8af43e29c7511ee2cf6f8fff2ba767b167f238ebc5d09e28d236"
+      },
+      {
+        "label": "Kemi Cloud",
+        "address": "GB4W2IU3ST2ZRVY6FTZIXLLCIGGONI4BZ5JQLBEVI67CBVV4N2RBQPVI",
+        "registerTx": "a92b8706d5e2e8b2f369762ff83e98542ed7aed4ad3d8f896ee30e80d17647a8"
+      },
+      {
+        "label": "Tunde Design",
+        "address": "GDSL4E5VPRIRZXXYK6PVOC2MD4EBSRDJDAG3RCLAME5BGLIZRGXSFYZC",
+        "registerTx": "ce318c63c94ba00871d8474227fd5453c7f346c7c336cfe5665876a46c160a5c"
+      }
+    ],
+    "poisonedLookalike": {
+      "address": "GBDS2CVJTBFU4VN642ORJSAE6UOSPHHHDAX7LPJHLDRAZIEICYLDYWEN",
+      "impersonating": "GBDP6RPH4YF2TVE7SE3IAZGDHAM435J6YOZ2XS4PMTQBT3QWNN4K2WEN",
+      "impersonatingLabel": "Ada Studio",
+      "prefixMatch": 3,
+      "suffixMatch": 3,
+      "vanityAttempts": 1609969,
+      "vanityElapsedMs": 33723
+    }
+  },
+  "transactions": {
+    "pastPayments": [
+      {
+        "to": "Ada Studio",
+        "amountXlm": "120",
+        "txHash": "a138e3bdcd7d2d91975cbe468ecdd680bd4639995f5306bc6d955541a7de43b7"
+      },
+      {
+        "to": "Kemi Cloud",
+        "amountXlm": "85",
+        "txHash": "5416c0435650765850c69a8dc1f6417f7dcf7092cce24da5484e134d4f926327"
+      },
+      {
+        "to": "Tunde Design",
+        "amountXlm": "45",
+        "txHash": "f66892e5c088f7ff449fb314b4775de40394708f3ca73cc00adf681b6ab11cb1"
+      },
+      {
+        "to": "Ada Studio",
+        "amountXlm": "60",
+        "txHash": "e97d14051a975c51091ac643269f6b65dee96263d45476ceff7758b13ab70159"
+      }
+    ],
+    "dustPoisoningAttack": {
+      "from": "GBDS2CVJTBFU4VN642ORJSAE6UOSPHHHDAX7LPJHLDRAZIEICYLDYWEN",
+      "to": "GDY7RYUVLZPXRL5V4U5OHAIBBBHEU7W3LRX2A5VKIYRUVSIHJTSI3Y3X",
+      "amountXlm": "0.0001",
+      "txHash": "cc8f5ba49d5129a8b167df18447ecf6494d5580a8b50b3e686f50acff76bbe9e"
+    },
+    "onChainRefusal": {
+      "method": "guarded_send",
+      "recipient": "GBDS2CVJTBFU4VN642ORJSAE6UOSPHHHDAX7LPJHLDRAZIEICYLDYWEN",
+      "amountXlm": "120",
+      "result": "REFUSED",
+      "error": "HostError: Error(Contract, #5)"
+    },
+    "blockedAttemptReceipt": {
+      "method": "record_blocked_attempt",
+      "poisoned": "GBDS2CVJTBFU4VN642ORJSAE6UOSPHHHDAX7LPJHLDRAZIEICYLDYWEN",
+      "matchedTrusted": "GBDP6RPH4YF2TVE7SE3IAZGDHAM435J6YOZ2XS4PMTQBT3QWNN4K2WEN",
+      "amountXlm": "120",
+      "txHash": "b7daff4ad15323f507b774886c8b6a78c1d1b967f550cb1d8afec4901bf90f5b"
+    },
+    "cleanGuardedSend": {
+      "method": "guarded_send",
+      "recipient": "GBDP6RPH4YF2TVE7SE3IAZGDHAM435J6YOZ2XS4PMTQBT3QWNN4K2WEN",
+      "amountXlm": "25",
+      "txHash": "c99bc03da4dcea6e6633bc27d26491f5f66a4f2d1fb8a189c1a3e033fb43e2f7"
+    }
+  },
+  "horizonPaymentsSnapshot": [
+    {
+      "id": "27434258222071809",
+      "createdAt": "2026-12-22T17:42:17Z",
+      "txHash": "cc8f5ba49d5129a8b167df18447ecf6494d5580a8b50b3e686f50acff76bbe9e",
+      "from": "GBDS2CVJTBFU4VN642ORJSAE6UOSPHHHDAX7LPJHLDRAZIEICYLDYWEN",
+      "to": "GDY7RYUVLZPXRL5V4U5OHAIBBBHEU7W3LRX2A5VKIYRUVSIHJTSI3Y3X",
+      "amount": "0.0001000",
+      "assetCode": "XLM"
+    },
+    {
+      "id": "27434253927141377",
+      "createdAt": "2026-12-22T17:42:12Z",
+      "txHash": "e97d14051a975c51091ac643269f6b65dee96263d45476ceff7758b13ab70159",
+      "from": "GDY7RYUVLZPXRL5V4U5OHAIBBBHEU7W3LRX2A5VKIYRUVSIHJTSI3Y3X",
+      "to": "GBDP6RPH4YF2TVE7SE3IAZGDHAM435J6YOZ2XS4PMTQBT3QWNN4K2WEN",
+      "amount": "60.0000000",
+      "assetCode": "XLM"
+    },
+    {
+      "id": "27434249632116737",
+      "createdAt": "2026-12-22T17:42:07Z",
+      "txHash": "f66892e5c088f7ff449fb314b4775de40394708f3ca73cc00adf681b6ab11cb1",
+      "from": "GDY7RYUVLZPXRL5V4U5OHAIBBBHEU7W3LRX2A5VKIYRUVSIHJTSI3Y3X",
+      "to": "GDSL4E5VPRIRZXXYK6PVOC2MD4EBSRDJDAG3RCLAME5BGLIZRGXSFYZC",
+      "amount": "45.0000000",
+      "assetCode": "XLM"
+    },
+    {
+      "id": "27434245337194497",
+      "createdAt": "2026-12-22T17:42:02Z",
+      "txHash": "5416c0435650765850c69a8dc1f6417f7dcf7092cce24da5484e134d4f926327",
+      "from": "GDY7RYUVLZPXRL5V4U5OHAIBBBHEU7W3LRX2A5VKIYRUVSIHJTSI3Y3X",
+      "to": "GB4W2IU3ST2ZRVY6FTZIXLLCIGGONI4BZ5JQLBEVI67CBVV4N2RBQPVI",
+      "amount": "85.0000000",
+      "assetCode": "XLM"
+    },
+    {
+      "id": "27434241042186241",
+      "createdAt": "2026-12-22T17:41:57Z",
+      "txHash": "a138e3bdcd7d2d91975cbe468ecdd680bd4639995f5306bc6d955541a7de43b7",
+      "from": "GDY7RYUVLZPXRL5V4U5OHAIBBBHEU7W3LRX2A5VKIYRUVSIHJTSI3Y3X",
+      "to": "GBDP6RPH4YF2TVE7SE3IAZGDHAM435J6YOZ2XS4PMTQBT3QWNN4K2WEN",
+      "amount": "120.0000000",
+      "assetCode": "XLM"
+    }
+  ]
+}

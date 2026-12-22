@@ -1,0 +1,7 @@
+node_modules/
+dist/
+.env
+.env.local
+contracts/twincheck-guard/target/
+*.log
+tsconfig.tsbuildinfo
